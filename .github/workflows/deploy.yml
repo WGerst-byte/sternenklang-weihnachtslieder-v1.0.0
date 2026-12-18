@@ -1,0 +1,63 @@
+name: Expo Web auf GitHub Pages veröffentlichen
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: pnpm aktivieren
+        run: |
+          corepack enable
+          corepack prepare pnpm@latest --activate
+
+      - name: Abhängigkeiten installieren
+        run: pnpm install --no-frozen-lockfile
+
+      - name: Web-Pakete sicherstellen
+        run: pnpm exec expo install react-dom react-native-web @expo/metro-runtime --non-interactive || true
+        env:
+          CI: "1"
+
+      - name: Statischen Web-Export bauen
+        run: pnpm exec expo export --platform web --output-dir dist
+
+      - name: .nojekyll und 404.html anlegen
+        run: |
+          touch dist/.nojekyll
+          cp dist/index.html dist/404.html
+
+      - name: GitHub Pages konfigurieren
+        uses: actions/configure-pages@v4
+
+      - name: Build-Ordner hochladen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./dist"
+
+      - name: Auf GitHub Pages veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
