@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Checks and web build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm (version from package.json packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck, lint and content tests
+        run: pnpm check
+
+      # The CI build targets the site root. The deploy workflow builds with the
+      # actual GitHub Pages base path and site URL.
+      - name: Build static PWA (root deployment)
+        env:
+          EXPO_BASE_PATH: ''
+          EXPO_NO_TELEMETRY: '1'
+        run: pnpm build:web
+
+      - name: Smoke-check exported PWA
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          test -f dist/404.html
+          test -f dist/.nojekyll
+          test -f dist/sw.js
+          test -f dist/manifest.webmanifest
+          test -f dist/og-image.png
+          test ! -e dist/lied/stille-nacht.html
+          song_pages="$(find dist/lied -mindepth 2 -maxdepth 2 -name index.html | wc -l | tr -d ' ')"
+          echo "Exported song pages: ${song_pages}"
+          test "${song_pages}" -eq 20
+          echo "Exported files: $(find dist -type f | wc -l | tr -d ' ')"

@@ -1,0 +1,5 @@
+# Sternenklang – Weihnachtslieder
+# Alle Seiten sind öffentlich lesbar; es gibt keine geschützten Bereiche.
+
+User-agent: *
+Allow: /

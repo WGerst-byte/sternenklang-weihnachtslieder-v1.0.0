@@ -1,0 +1,82 @@
+name: Deploy PWA to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# GitHub Pages deployment needs `pages: write` and `id-token: write`; the
+# checkout only needs read access. The `github-pages` environment is required
+# by `actions/deploy-pages`.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never run two Pages deployments at once; let an in-flight deployment finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build static PWA
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm (version from package.json packageManager)
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # Reads the Pages configuration (project site, user site or custom
+      # domain) and exposes base_path / base_url. Requires Pages to be enabled
+      # once in Settings -> Pages -> Source: GitHub Actions; GITHUB_TOKEN cannot
+      # enable Pages itself.
+      - name: Configure GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Typecheck, lint and content tests
+        run: pnpm check
+
+      - name: Build static PWA
+        env:
+          # "/<repo>" for project pages, "" for user/org sites and custom domains.
+          EXPO_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Full public site URL, e.g. "https://user.github.io/<repo>" or the custom domain.
+          EXPO_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          EXPO_NO_TELEMETRY: '1'
+        run: pnpm build:web
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          # upload-pages-artifact excludes dotfiles by default. dist/.nojekyll
+          # MUST be part of the artifact, otherwise GitHub Pages runs Jekyll and
+          # drops the _expo/ directory (no JS, CSS or fonts).
+          include-hidden-files: true
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

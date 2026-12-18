@@ -1,0 +1,220 @@
+{
+  "icons": {
+    "images": {
+      "icon.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\images\\icon.png",
+        "format": "PNG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 1448774
+      },
+      "android-icon-foreground.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\images\\android-icon-foreground.png",
+        "format": "PNG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "bytes": 192382,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "transparent_pct": 84.84439849853516
+      },
+      "android-icon-background.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\images\\android-icon-background.png",
+        "format": "PNG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "bytes": 1401346
+      },
+      "android-icon-monochrome.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\images\\android-icon-monochrome.png",
+        "format": "PNG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "bytes": 22776,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "transparent_pct": 94.40011978149414
+      },
+      "splash-icon.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\images\\splash-icon.png",
+        "format": "PNG",
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "bytes": 288473,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "transparent_pct": 73.47745895385742
+      },
+      "favicon.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\images\\favicon.png",
+        "format": "PNG",
+        "size": [
+          64,
+          64
+        ],
+        "mode": "RGBA",
+        "bytes": 6497,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "transparent_pct": 2.44140625
+      }
+    },
+    "public_icons": {
+      "icon-192.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\icons\\icon-192.png",
+        "format": "PNG",
+        "size": [
+          192,
+          192
+        ],
+        "mode": "RGB",
+        "bytes": 38205
+      },
+      "icon-512.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\icons\\icon-512.png",
+        "format": "PNG",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "bytes": 286106
+      },
+      "icon-maskable-512.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\icons\\icon-maskable-512.png",
+        "format": "PNG",
+        "size": [
+          512,
+          512
+        ],
+        "mode": "RGB",
+        "bytes": 225906
+      },
+      "apple-touch-icon-180.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\icons\\apple-touch-icon-180.png",
+        "format": "PNG",
+        "size": [
+          180,
+          180
+        ],
+        "mode": "RGB",
+        "bytes": 33410
+      },
+      "favicon-32.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\icons\\favicon-32.png",
+        "format": "PNG",
+        "size": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "bytes": 2222,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "transparent_pct": 1.5625
+      },
+      "favicon-16.png": {
+        "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\icons\\favicon-16.png",
+        "format": "PNG",
+        "size": [
+          16,
+          16
+        ],
+        "mode": "RGBA",
+        "bytes": 752,
+        "alpha_min": 0,
+        "alpha_max": 255,
+        "transparent_pct": 1.5625
+      }
+    },
+    "checks": {
+      "icon_is_1024_rgb": true,
+      "foreground_core_radius_px": 304.4,
+      "foreground_safe_radius_66dp_px": 312.9,
+      "foreground_within_safe_circle": true,
+      "mono_core_radius_px": 304.1,
+      "mono_within_safe_circle": true,
+      "mono_is_pure_white_rgb": true,
+      "mono_alpha_nonzero_pct": 5.6,
+      "splash_alpha_bounds": [
+        303,
+        45,
+        721,
+        899
+      ],
+      "splash_has_transparent_margin": true,
+      "foreground_transparent_pct": 84.84,
+      "foreground_corners_alpha_zero": true,
+      "background_opaque": false,
+      "maskable_opaque": true,
+      "maskable_mark_max_radius_px": 269.5,
+      "maskable_safe_radius_40pct_px": 204.8,
+      "maskable_within_safe_zone": false,
+      "adaptive_bg_color": "#071B17"
+    },
+    "favicon_ico": {
+      "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\favicon.ico",
+      "bytes": 14339,
+      "format": "ICO",
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ]
+      ]
+    }
+  },
+  "adaptive_files": {
+    "foregroundImage": "./assets/images/android-icon-foreground.png",
+    "backgroundImage": "./assets/images/android-icon-background.png",
+    "monochromeImage": "./assets/images/android-icon-monochrome.png",
+    "backgroundColor": "#071B17"
+  },
+  "og": {
+    "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\public\\og-image.png",
+    "format": "PNG",
+    "size": [
+      1200,
+      630
+    ],
+    "mode": "RGB",
+    "bytes": 752635
+  },
+  "brand_preview": {
+    "path": "C:\\Users\\Walter\\Documents\\deepseek-harness\\default-workspace\\weihnachtslieder-app\\assets\\brand\\brand-preview.png",
+    "format": "PNG",
+    "size": [
+      2400,
+      3085
+    ],
+    "mode": "RGB",
+    "bytes": 6882019
+  }
+}

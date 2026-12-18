@@ -1,0 +1,20 @@
+OK  assets/images/icon.png  1024x1024 RGB 1414.8 KiB  png_sig=True
+OK  assets/images/android-icon-foreground.png  1024x1024 RGBA 187.9 KiB  png_sig=True
+OK  assets/images/android-icon-background.png  1024x1024 RGB 1368.5 KiB  png_sig=True
+OK  assets/images/android-icon-monochrome.png  1024x1024 RGBA 22.2 KiB  png_sig=True
+OK  assets/images/splash-icon.png  1024x1024 RGBA 281.7 KiB  png_sig=True
+OK  assets/images/favicon.png  64x64 RGBA 6.3 KiB  png_sig=True
+OK  public/icons/icon-192.png  192x192 RGB 37.3 KiB  png_sig=True
+OK  public/icons/icon-512.png  512x512 RGB 279.4 KiB  png_sig=True
+OK  public/icons/icon-maskable-512.png  512x512 RGB 220.6 KiB  png_sig=True
+OK  public/icons/apple-touch-icon-180.png  180x180 RGB 32.6 KiB  png_sig=True
+OK  public/icons/favicon-32.png  32x32 RGBA 2.2 KiB  png_sig=True
+OK  public/icons/favicon-16.png  16x16 RGBA 0.7 KiB  png_sig=True
+OK  public/og-image.png  1200x630 RGB 735.0 KiB  png_sig=True
+OK  assets/brand/brand-preview.png  2400x3085 RGB 6720.7 KiB  png_sig=True
+ICO public\favicon.ico  frames=[(16, 16), (32, 32), (48, 48), (64, 64)]  bytes=14339  format=ICO
+foreground core radius (alpha>200): 304.4px  / safe 66dp = 312.9px
+mono core radius (alpha>200):       304.1px
+splash alpha bounds: (303, 45, 721, 899)
+maskable mark max radius: 173.0px / safe 40% = 204.8px -> OK
+report overall: ALL RIGHT

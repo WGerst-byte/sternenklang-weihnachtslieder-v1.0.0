@@ -1,0 +1,10 @@
+node_modules
+.expo
+dist
+pnpm-lock.yaml
+content
+assets
+public
+src/data/songs.ts
+tests/content
+scripts/parse-songs.mjs
